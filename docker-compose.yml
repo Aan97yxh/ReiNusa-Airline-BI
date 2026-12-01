@@ -1,0 +1,17 @@
+
+services:
+  reinusa-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: reinusa-dashboard
+
+    ports:
+      - "8501:8501"
+
+    environment:
+      REINUSA_DB_MODE: neon
+      NEON_READONLY_URL: ${NEON_READONLY_URL:?NEON_READONLY_URL belum diatur}
+
+    restart: unless-stopped

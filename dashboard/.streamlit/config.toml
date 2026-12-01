@@ -6,4 +6,4 @@ secondaryBackgroundColor = "#11243D"
 textColor = "#E7F0FB"
 font = "sans serif"
 [server]
-headless = false
+headless = true

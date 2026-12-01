@@ -1,0 +1,46 @@
+
+# Git
+.git
+.gitignore
+
+# Python environment dan cache
+.venv/
+venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+
+# Secrets dan environment
+.env
+.env.*
+**/.env
+**/.env.*
+**/.streamlit/secrets.toml
+
+# Dataset dan database
+data/
+**/*.csv
+**/*.parquet
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/*.dump
+**/*.backup
+
+# Folder di luar kebutuhan dashboard
+config/
+deploy/
+docs/
+reports/
+scripts/
+sql/
+logs/
+
+# Backup dashboard
+dashboard/data_backup.py
+dashboard_v*_backup/
+dashboard_v*_backup
+
+# File sementara
+**/.DS_Store
+**/Thumbs.db
