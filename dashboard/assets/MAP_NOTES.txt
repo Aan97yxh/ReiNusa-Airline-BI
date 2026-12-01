@@ -1,0 +1,4 @@
+continental_us_paths.svg: static vector state/coastline outlines generated from
+Basemap's packaged coastline/state geometry offline using a simple lon/lat
+projection. Used only as visual context. Coordinate lookup at runtime comes
+from airportsdata. Aircraft GPS data is not used.

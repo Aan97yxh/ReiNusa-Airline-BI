@@ -1,0 +1,6 @@
+streamlit>=1.45,<2
+plotly>=6,<8
+pandas>=2.2,<4
+psycopg[binary]>=3.2,<4
+python-dotenv>=1,<2
+airportsdata>=20241001
