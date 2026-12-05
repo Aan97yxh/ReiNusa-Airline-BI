@@ -2,7 +2,6 @@
 Reads PostgreSQL Data Mart views plus selected read-only dimension tables.
 """
 import os
-import calendar
 from pathlib import Path
 
 import pandas as pd
@@ -93,9 +92,7 @@ def read_dim_airport() -> pd.DataFrame:
 
 @st.cache_data(ttl=86400, show_spinner=False)
 def get_airport_coordinates() -> pd.DataFrame:
-    """Offline airport coordinate lookup via airportsdata package.
-    Returns dataframe with airport_code, name, city, country, lat, lon.
-    """
+    """Offline airport coordinate lookup via airportsdata package."""
     try:
         import airportsdata  # type: ignore
     except Exception:
@@ -158,7 +155,7 @@ def period_label(keys):
         return month_full(keys[0])
     return f'{month_short(keys[0])} – {month_short(keys[-1])}'
 
-# Keep the existing mapping-style calls in the dashboard compatible.
+
 class MonthLabels(dict):
     def __init__(self, full=False):
         super().__init__()
@@ -170,6 +167,7 @@ class MonthLabels(dict):
         except (TypeError, ValueError):
             return default
 
+
 MONTHS = MonthLabels()
 FULL_MONTHS = MonthLabels(full=True)
 
@@ -179,17 +177,43 @@ def selected_months():
 
 
 def style_plot(fig, height=360):
+    """Apply clean Aviation Daylight styling with soft light hover tooltips."""
     fig.update_layout(
         height=height,
+        autosize=True,
         paper_bgcolor='rgba(0,0,0,0)',
         plot_bgcolor='rgba(0,0,0,0)',
-        font=dict(color='#DCE8F8', family='Inter, sans-serif'),
-        margin=dict(l=30, r=30, t=34, b=38),
-        legend=dict(orientation='h', y=1.14, x=0, font=dict(size=12)),
-        xaxis=dict(showgrid=False, zeroline=False),
-        yaxis=dict(gridcolor='rgba(119,148,183,0.17)', zeroline=False),
-        modebar=dict(bgcolor='rgba(7,18,36,0.75)', color='#DCE8F8', activecolor='#39DDD1'),
-        hoverlabel=dict(bgcolor='#0D263E', bordercolor='#4ADDD1', align='left', namelength=-1, font=dict(color='#FFFFFF', size=13, family='Arial, sans-serif')),
+        font=dict(color='#1E293B', family='DM Sans, Inter, sans-serif', size=12),
+        margin=dict(l=46, r=28, t=42, b=50),
+        legend=dict(
+            orientation='h',
+            y=1.14,
+            x=0,
+            font=dict(size=12, color='#334155'),
+            bgcolor='rgba(0,0,0,0)',
+        ),
+        xaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            linecolor='#CBD5E1',
+            tickfont=dict(color='#475569', size=11),
+            title_font=dict(color='#334155', size=12),
+            automargin=True,
+        ),
+        yaxis=dict(
+            gridcolor='#E6EEF6',
+            zeroline=False,
+            tickfont=dict(color='#475569', size=11),
+            title_font=dict(color='#334155', size=12),
+            automargin=True,
+        ),
+        hoverlabel=dict(
+            bgcolor='#FFFFFF',
+            bordercolor='#94A3B8',
+            align='left',
+            namelength=-1,
+            font=dict(color='#0F172A', size=12, family='DM Sans, Arial, sans-serif'),
+        ),
     )
     return fig
 

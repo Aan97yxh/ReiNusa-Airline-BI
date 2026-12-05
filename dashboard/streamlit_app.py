@@ -3,7 +3,7 @@ from pathlib import Path
 import streamlit as st
 
 from data import FULL_MONTHS, period_label, read_dim_airline, read_mart
-from ui import CSS, format_airline_option
+from ui import CSS, empty_period_state
 
 st.set_page_config(
     page_title='ReiNusa | Aviation Intelligence',
@@ -13,8 +13,21 @@ st.set_page_config(
 )
 st.markdown(CSS, unsafe_allow_html=True)
 
-# Native Streamlit logo occupies the top-left sidebar slot, ABOVE page navigation.
-st.logo(str(Path(__file__).resolve().parent / 'assets' / 'reinusa_wordmark.png'), size='large')
+assets_dir = Path(__file__).resolve().parent / 'assets'
+logo_path = assets_dir / 'reinusa_wordmark_light.png'
+if not logo_path.exists():
+    logo_path = assets_dir / 'reinusa_wordmark.png'
+st.logo(str(logo_path), size='large')
+
+pages = [
+    st.Page('pages/overview.py', title='Ringkasan Kinerja', icon=':material/monitoring:', default=True),
+    st.Page('pages/delays.py', title='Analisis Keterlambatan', icon=':material/schedule:'),
+    st.Page('pages/routes.py', title='Eksplorasi Rute', icon=':material/flight_takeoff:'),
+    st.Page('pages/capacity.py', title='Penumpang & Kapasitas', icon=':material/airline_seat_recline_normal:'),
+    st.Page('pages/glossary.py', title='Panduan & Glosarium', icon=':material/menu_book:'),
+]
+
+pg = st.navigation(pages)
 
 with st.sidebar:
     try:
@@ -26,10 +39,13 @@ with st.sidebar:
         st.caption(f'{type(exc).__name__}: {exc}')
         st.stop()
 
-    st.caption(f'Data tersedia: {period_label(available)}')
+    st.session_state['available_months'] = available
 
     def reset_month_filter():
         st.session_state['selected_months'] = available.copy()
+
+    st.markdown('<div class="rn-sb-label">Filter Periode Global</div>', unsafe_allow_html=True)
+    st.caption(f'Cakupan data: {period_label(available)}')
 
     st.multiselect(
         'Periode analisis',
@@ -37,45 +53,36 @@ with st.sidebar:
         default=available,
         format_func=lambda x: FULL_MONTHS.get(x, str(x)),
         key='selected_months',
-        help='Filter ini berlaku pada seluruh halaman dashboard.',
+        placeholder='Pilih minimal satu bulan...',
+        help='Filter ini berlaku serentak untuk seluruh halaman analisis.',
     )
-    st.button('↺ Reset periode (semua bulan)', on_click=reset_month_filter, use_container_width=True,
-              help='Mengembalikan filter ke seluruh bulan yang saat ini tersedia di Data Mart.')
-    if not st.session_state.selected_months:
-        st.warning('Pilih minimal satu bulan untuk melihat data.')
-        st.stop()
 
-    with st.expander('Panduan cepat', expanded=False):
-        st.write(
-            '1) Pilih bulan di sidebar.\n'
-            '2) Buka halaman Executive, Delay, Route, atau Capacity.\n'
-            '3) Gunakan filter maskapai/rute pada halaman terkait.\n'
-            '4) Untuk tabel, atur **Kolom ditampilkan** lalu gunakan **Reset kolom** bila perlu.\n'
-            '5) Gunakan tombol ekspor untuk mengunduh CSV.'
+    c_reset, c_refresh = st.columns(2, gap='small')
+    with c_reset:
+        st.button(
+            'Reset',
+            icon=':material/restart_alt:',
+            on_click=reset_month_filter,
+            use_container_width=True,
+            help='Kembalikan pilihan ke seluruh bulan tersedia.',
         )
-
-    with st.expander('Mulai di sini · panduan 4 halaman', expanded=False):
-        st.markdown(
-            '**1. Ringkasan Kinerja:** lihat kinerja penerbangan.\n\n'
-            '**2. Analisis Keterlambatan:** cari kategori keterlambatan yang paling dominan.\n\n'
-            '**3. Eksplorasi Rute:** pilih maskapai dan amati sorotan rute pada peta.\n\n'
-            '**4. Penumpang & Kapasitas:** bandingkan penumpang, kursi, kelas layanan, dan tipe pesawat.\n\n'
-            'Tanda **ⓘ** menjelaskan istilah. Saat mengunduh, tombol *Ekspor kolom tampil* mengikuti pilihan kolom tabel.'
-        )
-
-    if st.button('↻ Segarkan data', use_container_width=True):
-        read_mart.clear()
-        read_dim_airline.clear()
-        st.rerun()
+    with c_refresh:
+        if st.button(
+            'Segarkan',
+            icon=':material/refresh:',
+            use_container_width=True,
+            help='Muat ulang cache data dari PostgreSQL Data Mart.',
+        ):
+            read_mart.clear()
+            read_dim_airline.clear()
+            st.rerun()
 
     st.divider()
     st.caption('BTS TranStats → PostgreSQL → Data Mart')
-    st.caption(f'Studi kasus ReiNusa; **bukan** data internal maskapai. Data tersedia: {period_label(available)}.')
+    st.caption('Studi kasus ReiNusa Airlines · Data historis publik.')
 
-pages = [
-    st.Page('pages/overview.py', title='Ringkasan Kinerja', icon='📊', default=True),
-    st.Page('pages/delays.py', title='Analisis Keterlambatan', icon='⏱️'),
-    st.Page('pages/routes.py', title='Eksplorasi Rute', icon='🛫'),
-    st.Page('pages/capacity.py', title='Penumpang & Kapasitas', icon='🧳'),
-]
-st.navigation(pages).run()
+if not st.session_state.get('selected_months') and pg.title != 'Panduan & Glosarium':
+    empty_period_state(reset_month_filter)
+    st.stop()
+
+pg.run()

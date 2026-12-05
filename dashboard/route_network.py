@@ -23,7 +23,6 @@ def _xy(lon: float, lat: float) -> tuple[float, float]:
 
 
 def _qpath(x0: float, y0: float, x1: float, y1: float) -> str:
-    # Small curve keeps overlapping opposite-direction routes recognizable.
     dx, dy = x1 - x0, y1 - y0
     dist = math.hypot(dx, dy)
     curve = min(19.0, dist * 0.045)
@@ -34,11 +33,7 @@ def _qpath(x0: float, y0: float, x1: float, y1: float) -> str:
 
 
 def render_route_map(routes: pd.DataFrame, selected_route: str, *, motion: bool = True) -> None:
-    """Render a responsive USA route network with automatic SVG path shimmer.
-
-    ``routes`` should already be filtered to geolocated rows. Animation only
-    changes line appearance; no claim about plane position is made.
-    """
+    """Render a responsive USA route network with automatic SVG path shimmer."""
     if routes.empty:
         return
 
@@ -87,27 +82,28 @@ def render_route_map(routes: pd.DataFrame, selected_route: str, *, motion: bool 
 <html lang="id"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <style>
-html,body {{margin:0;background:transparent;color:#E8F4FF;font-family:Arial,Helvetica,sans-serif;}}
-.rn-panel {{position:relative;background:linear-gradient(140deg,#0b1e35,#0d233d);
-  border:1px solid #315574;border-radius:18px;overflow:hidden;min-height:470px;}}
+html,body {{margin:0;background:transparent;color:#E8F4FF;font-family:Inter,Arial,Helvetica,sans-serif;}}
+.rn-panel {{position:relative;background:linear-gradient(140deg,#091E3A,#0F2C52);
+  border:1px solid #1E4470;border-radius:18px;overflow:hidden;min-height:468px;
+  box-shadow:0 10px 26px rgba(9,30,58,0.16);}}
 .rn-panel svg {{width:100%;height:450px;display:block;}}
-.rn-other-route {{stroke:#6586AF;stroke-width:2;fill:none;opacity:.20;transition:opacity .2s;}}
-.rn-focus-halo {{stroke:#37E8DE;stroke-width:10;fill:none;opacity:.13;filter:drop-shadow(0 0 8px #34DED9);}}
-.rn-focus-base {{stroke:#38E2D6;stroke-width:3.5;fill:none;stroke-linecap:round;opacity:.8;}}
-.rn-moving-light {{stroke:#E2FFFC;stroke-width:4.8;fill:none;stroke-linecap:round;
+.rn-other-route {{stroke:#7AA2D4;stroke-width:2;fill:none;opacity:.22;transition:opacity .2s;}}
+.rn-focus-halo {{stroke:#37E8DE;stroke-width:10;fill:none;opacity:.14;filter:drop-shadow(0 0 8px #34DED9);}}
+.rn-focus-base {{stroke:#38E2D6;stroke-width:3.5;fill:none;stroke-linecap:round;opacity:.88;}}
+.rn-moving-light {{stroke:#FFFFFF;stroke-width:4.5;fill:none;stroke-linecap:round;
   stroke-dasharray:12 40;stroke-dashoffset:0;filter:drop-shadow(0 0 7px #49F6E5);
   animation:rnFlow 2.8s linear infinite;}}
 @keyframes rnFlow {{to {{stroke-dashoffset:-208;}}}}
 @media(prefers-reduced-motion:reduce) {{.rn-moving-light {{animation:none;}}}}
 .rn-airport-point circle {{fill:#7FADFF;stroke:#EAF6FF;stroke-width:1.4;}}
-.rn-airport-point text {{fill:#DBF4FF;font:600 13px Arial,Helvetica,sans-serif;paint-order:stroke;stroke:#0b1d33;stroke-width:3px;}}
-.rn-target-pin {{fill:#FFE296;stroke:#FFF9DD;stroke-width:2.4;filter:drop-shadow(0 0 5px #FFD767);}}
-.rn-route-tag {{position:absolute;left:20px;top:14px;padding:8px 11px;
-  background:#102c47db;color:#C7F9F5;border:1px solid #387B84;border-radius:8px;
+.rn-airport-point text {{fill:#E4F4FF;font:600 13px Arial,Helvetica,sans-serif;paint-order:stroke;stroke:#091E3A;stroke-width:3px;}}
+.rn-target-pin {{fill:#FF9F43;stroke:#FFF7ED;stroke-width:2.5;filter:drop-shadow(0 0 6px #F26A21);}}
+.rn-route-tag {{position:absolute;left:18px;top:14px;padding:7px 12px;
+  background:rgba(9,30,58,0.88);color:#E0FAF8;border:1px solid rgba(56,226,214,0.45);border-radius:9px;
   font-size:12px;font-weight:700;max-width:calc(100% - 65px);white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis;}}
-.rn-hint {{position:absolute;right:15px;bottom:12px;color:#A4BCD5;font-size:11px;
-  background:#0d213acc;border-radius:7px;padding:6px 8px;}}
+.rn-hint {{position:absolute;right:15px;bottom:12px;color:#B9D0E8;font-size:11px;
+  background:rgba(9,30,58,0.82);border-radius:7px;padding:5px 9px;}}
 </style></head><body>
 <div class="rn-panel" aria-label="Peta rute penerbangan dan sorotan jalur terpilih">
   <div class="rn-route-tag">{label}</div>
@@ -117,6 +113,6 @@ html,body {{margin:0;background:transparent;color:#E8F4FF;font-family:Arial,Helv
     {''.join(focus)}
     {''.join(circles)}
   </svg>
-  <div class="rn-hint">Garis menunjukkan koneksi, bukan lintasan GPS</div>
+  <div class="rn-hint">Garis menunjukkan ilustrasi koneksi, bukan lintasan GPS</div>
 </div></body></html>'''
-    components.html(svg, height=483, scrolling=False)
+    components.html(svg, height=480, scrolling=False)

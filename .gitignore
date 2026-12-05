@@ -11,27 +11,25 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 
-# Dataset dan snapshot
-data/
+# Dataset mentah dan serving snapshot
+/data/
 deploy/serving_snapshot/
-*.csv
 *.parquet
 *.db
 *.sqlite
 *.sqlite3
+
+# Database backup
 *.dump
 *.backup
+*.dump.partial
+
+# Runtime logs
+/logs/
 
 # Backup dashboard
 dashboard_v*_backup/
 dashboard/data_backup.py
-
-# Folder yang tidak diperlukan untuk deployment
-deploy/
-docs/
-reports/
-scripts/
-sql/
 
 # File sementara
 .DS_Store
