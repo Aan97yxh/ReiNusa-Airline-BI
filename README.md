@@ -2,6 +2,10 @@
 
 Business Intelligence System for U.S. Airline Performance and Operational Analysis
 
+![ReiNusa Aviation Intelligence — Dashboard V2](docs/evidence/end_to_end_dashboard_v2.png)
+
+[Open Live Dashboard V2](https://reinusa-airline-bi-v2.streamlit.app/)
+
 ## 1. Project Overview
 
 ReiNusa Aviation Intelligence merupakan proyek Kecerdasan Bisnis yang mengintegrasikan data penerbangan untuk mendukung analisis kinerja operasional, ketepatan waktu, keterlambatan, pembatalan, rute penerbangan, serta kapasitas penumpang.
@@ -9,6 +13,28 @@ ReiNusa Aviation Intelligence merupakan proyek Kecerdasan Bisnis yang mengintegr
 Proyek ini dikembangkan sebagai bagian dari Ujian Akhir Semester (UAS) mata kuliah Kecerdasan Bisnis.
 
 Periode analisis: Januari–Maret 2025.
+
+## Architecture at a Glance
+
+```mermaid
+flowchart TD
+    A[BTS TranStats CSV] --> B[Python Ingestion]
+    B --> C[PostgreSQL Staging]
+    C --> D[SQL Transformation]
+    D --> E[Data Warehouse]
+    E --> F[Data Mart]
+    F --> G[Quality Gate]
+    G --> H[Serving Snapshot]
+    H --> I[Neon PostgreSQL]
+    I --> J[Streamlit Dashboard]
+    G --> K[Local Dashboard]
+    L[Windows Task Scheduler] --> B
+    B -.-> M[Audit Trail and Logging]
+    D -.-> M
+    G -.-> M
+    E --> N[Database Backup]
+```
+
 
 ## 2. Business Objectives
 
@@ -29,19 +55,92 @@ Dashboard V2 merupakan versi akhir yang dikembangkan melalui evaluasi usability 
 
 ## 4. Dataset and Data Sources
 
-Sumber data berasal dari Bureau of Transportation Statistics (BTS), U.S. Department of Transportation.
+Sumber data berasal dari **Bureau of Transportation Statistics (BTS), U.S. Department of Transportation**, melalui portal TranStats.
 
-Portal resmi: https://www.transtats.bts.gov/
+- Portal BTS TranStats: https://www.transtats.bts.gov/
+- [Reporting Carrier On-Time Performance (1987-present) — Download](https://www.transtats.bts.gov/DL_SelectFields.aspx?QO_fu146_anzr=b0-gvzr&gnoyr_VQ=FGJ)
+- [T-100 Domestic Segment (U.S. Carriers) — Download](https://transtats.bts.gov/DL_SelectFields.aspx?QO_fu146_anzr=Nv4+Pn44vr45&gnoyr_VQ=FIM)
+- [TranStats download guide](https://transtats.bts.gov/gettingstarted.htm)
 
-| Dataset | Periode | Source Records |
-|---|---|---:|
-| Reporting Carrier On-Time Performance | Jan–Mar 2025 | 1,645,503 |
-| T-100 Domestic Segment — U.S. Carriers Only | Jan–Mar 2025 | 108,598 |
-| Total | | 1,754,101 |
+### Dataset scope
 
-Dataset mentah tidak disertakan dalam repository karena ukuran file yang besar. Dataset dapat diperoleh melalui portal resmi BTS TranStats.
+| Dataset | Period | Source records | Downloaded files |
+|---|---|---:|---:|
+| Reporting Carrier On-Time Performance | Jan–Mar 2025 | 1,645,503 | 3 monthly CSV files |
+| T-100 Domestic Segment — U.S. Carriers Only | Jan–Mar 2025 | 108,598 | 3 monthly CSV files |
+| **Total** | | **1,754,101** | **6 CSV files** |
 
-File CSV yang diperlukan:
+The two datasets have different grains: On-Time Performance contains individual flight records, while T-100 contains aggregated domestic segment traffic records. They must not be joined row-by-row as if they had the same grain.
+
+### Fields to select
+
+#### A. Reporting Carrier On-Time Performance
+
+On the BTS download page:
+
+- Select **Year = 2025**.
+- Select **Period = January**, download the file, then repeat for **February** and **March**.
+- Select **Select all fields**. This matches the full source extract used by the project; do not select only the KPI fields.
+- Leave the geography filter at its default/all applicable setting. Do not restrict the extract to a single airport or state.
+
+The project extract contains the following important analytical fields (the complete extract contains additional BTS fields used for source preservation and lineage):
+
+| Analysis area | Important CSV fields |
+|---|---|
+| Date and flight identity | `FlightDate`, `Reporting_Airline`, `DOT_ID_Reporting_Airline`, `Flight_Number_Reporting_Airline`, `Tail_Number` |
+| Origin and destination | `OriginAirportID`, `Origin`, `OriginCityName`, `OriginState`, `DestAirportID`, `Dest`, `DestCityName`, `DestState` |
+| Scheduled and actual times | `CRSDepTime`, `DepTime`, `CRSArrTime`, `ArrTime`, `CRSElapsedTime`, `ActualElapsedTime` |
+| Delay and OTP | `DepDelay`, `DepDelayMinutes`, `DepDel15`, `ArrDelay`, `ArrDelayMinutes`, `ArrDel15` |
+| Flight status | `Cancelled`, `CancellationCode`, `Diverted`, `Flights` |
+| Distance and duration | `AirTime`, `Distance` |
+| Delay causes | `CarrierDelay`, `WeatherDelay`, `NASDelay`, `SecurityDelay`, `LateAircraftDelay` |
+
+BTS currently lists 109 fields for this table. The CSV extracts used during this project were observed with 110 columns because they also contained an extra `Unnamed: 109` column. That extra column was completely empty and is excluded from ETL; do not create or populate it manually.
+
+#### B. T-100 Domestic Segment (U.S. Carriers Only)
+
+On the BTS download page, select **Year = 2025** and download January, February, and March separately. Select the following 19 fields. The left column shows the field label presented by TranStats; the right column shows the CSV header expected by this project.
+
+| TranStats field label | Expected CSV header |
+|---|---|
+| DepScheduled | `DEPARTURES_SCHEDULED` |
+| DepPerformed | `DEPARTURES_PERFORMED` |
+| Seats Available | `SEATS` |
+| Passengers | `PASSENGERS` |
+| Freight | `FREIGHT` |
+| Distance | `DISTANCE` |
+| RampTime | `RAMP_TO_RAMP` |
+| AirTime | `AIR_TIME` |
+| UniqueCarrier | `UNIQUE_CARRIER` |
+| AirlineID | `AIRLINE_ID` |
+| UniqueCarrierName | `UNIQUE_CARRIER_NAME` |
+| OriginAirportID | `ORIGIN_AIRPORT_ID` |
+| Origin | `ORIGIN` |
+| DestAirportID | `DEST_AIRPORT_ID` |
+| Dest | `DEST` |
+| AircraftType | `AIRCRAFT_TYPE` |
+| Year | `YEAR` |
+| Month | `MONTH` |
+| Class | `CLASS` |
+
+Do not filter out service classes at download time. Keep the `CLASS` field and its source values so the ETL can retain the T-100 service-class coverage. Cross-dataset comparisons with On-Time Performance are restricted to the compatible scheduled-passenger class where applicable.
+
+### How to download from BTS TranStats
+
+Repeat these steps for each dataset and month:
+
+1. Open the relevant BTS download link above.
+2. In **Filter Year**, choose `2025`.
+3. In **Filter Period**, choose one month: `January`, `February`, or `March`.
+4. Select the fields specified in the sections above. For T-100, use the 19-field mapping table.
+5. Keep the geography filter at its default/all applicable setting unless the project scope explicitly requires otherwise.
+6. Click **Download** and save the comma-delimited file as CSV. If the browser downloads a ZIP archive, extract the CSV from it.
+7. Repeat until all three months have been downloaded for both datasets.
+8. Rename the six CSV files exactly as shown below and place them in the repository's `data/` directory.
+
+TranStats supports filtering by year and period and selecting individual fields before downloading. Its download instructions also explain the **Select all fields** option and the CSV download process.
+
+### Expected filenames and row-count checks
 
 ```text
 data/
@@ -52,6 +151,21 @@ data/
 ├── T_T100D_SEGMENT_US_CARRIER_ONLY_2.csv
 └── T_T100D_SEGMENT_US_CARRIER_ONLY_3.csv
 ```
+
+Use the following row counts as a reproduction check. Minor differences may occur if BTS revises historical records after the original extraction.
+
+| Dataset | Month | Expected rows |
+|---|---|---:|
+| OTP | January 2025 | 539,747 |
+| OTP | February 2025 | 504,884 |
+| OTP | March 2025 | 600,872 |
+| **OTP total** | | **1,645,503** |
+| T-100 | January 2025 | 35,895 |
+| T-100 | February 2025 | 34,810 |
+| T-100 | March 2025 | 37,893 |
+| **T-100 total** | | **108,598** |
+
+The raw CSV files are intentionally not committed to this repository because of their size. Download them directly from BTS and keep them in `data/`; the repository's `.gitignore` excludes that directory.
 
 ## 5. Technology Stack
 
@@ -69,26 +183,9 @@ data/
 | Version Control | Git and GitHub |
 | Usability Evaluation | System Usability Scale (SUS) |
 
-## 6. System Architecture
+## 6. Architecture Notes
 
-```mermaid
-flowchart TD
-    A[BTS TranStats CSV] --> B[Python Ingestion]
-    B --> C[PostgreSQL Staging]
-    C --> D[SQL Transformation]
-    D --> E[Data Warehouse]
-    E --> F[Data Mart]
-    F --> G[Quality Gate]
-    G --> H[Serving Snapshot]
-    H --> I[Neon PostgreSQL]
-    I --> J[Streamlit Dashboard]
-    G --> K[Local Dashboard]
-    L[Windows Task Scheduler] --> B
-    B -.-> M[Audit Trail and Logging]
-    D -.-> M
-    G -.-> M
-    E --> N[Database Backup]
-```
+Diagram end-to-end ditampilkan pada bagian awal README agar alur sistem dapat terlihat sejak pembaca membuka halaman proyek.
 
 PostgreSQL lokal berfungsi sebagai pusat pemrosesan dan penyimpanan data warehouse, sedangkan Neon PostgreSQL menyediakan serving layer untuk dashboard yang diakses secara publik.
 
@@ -253,7 +350,7 @@ Dashboard V2 menyediakan lima halaman utama:
 
 Dashboard mendukung filter periode, filter maskapai, eksplorasi rute, visualisasi interaktif, perbandingan kinerja, dan penjelasan metodologi KPI.
 
-![ReiNusa Dashboard V2](docs/evidence/end_to_end_dashboard_v2.png)
+Screenshot Dashboard V2 ditampilkan pada bagian awal README. Bukti visual lainnya tersedia pada folder `docs/evidence/`.
 
 ## 12. Data Governance and Security
 
