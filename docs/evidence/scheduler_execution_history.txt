@@ -1,0 +1,29 @@
+
+TimeCreated : 12/7/2026 1:19:11 PM
+Id          : 102
+Message     : Task Scheduler successfully finished "{be7c3616-2db7-43fa-9b60-5f2fc531bae4}" instance of the "\ReiNusa ETL Pipeline" task for user "<LOCAL_USER>".
+
+TimeCreated : 12/7/2026 1:19:11 PM
+Id          : 201
+Message     : Task Scheduler successfully completed task "\ReiNusa ETL Pipeline" , instance "{be7c3616-2db7-43fa-9b60-5f2fc531bae4}" , action 
+              "<USER_HOME>\OneDrive\Documents\BI_Airline\.venv\Scripts\python.exe" with return code 0.
+
+TimeCreated : 12/7/2026 1:11:47 PM
+Id          : 200
+Message     : Task Scheduler launched action "<USER_HOME>\OneDrive\Documents\BI_Airline\.venv\Scripts\python.exe" in instance "{be7c3616-2db7-43fa-9b60-5f2fc531bae4}" of task "\ReiNusa ETL 
+              Pipeline".
+
+TimeCreated : 12/7/2026 1:11:47 PM
+Id          : 100
+Message     : Task Scheduler started "{be7c3616-2db7-43fa-9b60-5f2fc531bae4}" instance of the "\ReiNusa ETL Pipeline" task for user "<LOCAL_USER>".
+
+TimeCreated : 12/7/2026 1:11:47 PM
+Id          : 129
+Message     : Task Scheduler launch task "\ReiNusa ETL Pipeline" , instance "<USER_HOME>\OneDrive\Documents\BI_Airline\.venv\Scripts\python.exe"  with process ID 16252.
+
+TimeCreated : 12/7/2026 1:11:47 PM
+Id          : 114
+Message     : Task Scheduler could not launch task "\ReiNusa ETL Pipeline"  as scheduled. Instance "{be7c3616-2db7-43fa-9b60-5f2fc531bae4}"  is started now as required by the configuration option to 
+              start the task when available, if schedule is missed.
+
+

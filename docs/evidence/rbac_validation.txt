@@ -1,0 +1,44 @@
+=====================================================================================
+REINUSA - NEON RBAC VALIDATION
+=====================================================================================
+Database : reinusa_serving
+Role     : reinusa_dashboard
+Client SSL/TLS : True
+SSL mode       : require
+CONNECT  : True
+CREATE DB objects : False
+
+SCHEMA PRIVILEGES
+-------------------------------------------------------------------------------------
+dw         USAGE=True CREATE=False
+mart       USAGE=True CREATE=False
+
+TABLE PRIVILEGES
+-------------------------------------------------------------------------------------
+dw.dim_airline                                S=1 I=0 U=0 D=0 T=0 PASS
+dw.dim_airport                                S=1 I=0 U=0 D=0 T=0 PASS
+mart.v_airline_route_monthly_otp              S=1 I=0 U=0 D=0 T=0 PASS
+mart.v_airline_route_monthly_traffic          S=1 I=0 U=0 D=0 T=0 PASS
+mart.v_delay_cause_monthly                    S=1 I=0 U=0 D=0 T=0 PASS
+mart.v_otp_calendar_airline                   S=1 I=0 U=0 D=0 T=0 PASS
+mart.v_otp_daily                              S=1 I=0 U=0 D=0 T=0 PASS
+mart.v_otp_hourly_airline                     S=1 I=0 U=0 D=0 T=0 PASS
+mart.v_otp_monthly                            S=1 I=0 U=0 D=0 T=0 PASS
+mart.v_traffic_capacity_breakdown             S=1 I=0 U=0 D=0 T=0 PASS
+mart.v_traffic_monthly                        S=1 I=0 U=0 D=0 T=0 PASS
+mart.v_traffic_passenger_monthly              S=1 I=0 U=0 D=0 T=0 PASS
+
+Objects checked : 12
+Missing objects : set()
+
+VALIDATION SUMMARY
+-------------------------------------------------------------------------------------
+Expected role                  PASS
+SSL connection                 PASS
+Database privileges            PASS
+Schema privileges              PASS
+Table privileges               PASS
+Serving coverage               PASS
+=====================================================================================
+ALL RBAC CHECKS PASSED
+=====================================================================================

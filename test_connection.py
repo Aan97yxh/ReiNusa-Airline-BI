@@ -1,30 +1,44 @@
 
+"""ReiNusa BI - PostgreSQL local connection test."""
+
 import os
+import sys
+from pathlib import Path
+
+import psycopg
 from dotenv import load_dotenv
-from sqlalchemy import create_engine, text, URL
 
-load_dotenv()
+PROJECT_DIR = Path(__file__).resolve().parent
+load_dotenv(PROJECT_DIR / ".env")
 
-url = URL.create(
-    drivername="postgresql+psycopg2",
-    username=os.getenv("DB_USER"),
-    password=os.getenv("DB_PASSWORD"),
-    host=os.getenv("DB_HOST"),
-    port=int(os.getenv("DB_PORT")),
-    database=os.getenv("DB_NAME")
-)
 
-engine = create_engine(url)
+def main():
+    try:
+        with psycopg.connect(
+            host=os.getenv("PGHOST", "localhost"),
+            port=os.getenv("PGPORT", "5432"),
+            dbname=os.getenv("PGDATABASE", "reinusa_bi"),
+            user=os.getenv("PGUSER", "postgres"),
+            password=os.getenv("PGPASSWORD", ""),
+            connect_timeout=10,
+        ) as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT current_database(), current_user"
+                )
+                database, user = cur.fetchone()
 
-try:
-    with engine.connect() as conn:
-        result = conn.execute(text("SELECT version()"))
-        print("KONEKSI BERHASIL!")
-        print(result.scalar())
+                print("KONEKSI BERHASIL!")
+                print(f"Database : {database}")
+                print(f"User     : {user}")
 
-except Exception as e:
-    print("KONEKSI GAGAL!")
-    print(e)
+        return 0
 
-finally:
-    engine.dispose()
+    except Exception as exc:
+        print("KONEKSI GAGAL!", file=sys.stderr)
+        print(f"Error: {type(exc).__name__}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

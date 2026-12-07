@@ -34,3 +34,9 @@ dashboard/data_backup.py
 # File sementara
 .DS_Store
 Thumbs.db
+
+# Allow example serving configuration
+!deploy/.env.serving.example
+
+# Protect respondent-level SUS data
+/docs/sus/*.xlsx

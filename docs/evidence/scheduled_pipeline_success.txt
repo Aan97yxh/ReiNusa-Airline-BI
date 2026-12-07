@@ -1,0 +1,40 @@
+2026-12-07 13:18:29,020 | INFO | OUTPUT |  P          | Non-Scheduled Civilian All-Cargo       |      2167 |        2199 |         0 |     21076 |      6178 |          1 | 1320118396 |                 4
+2026-12-07 13:18:29,020 | INFO | OUTPUT | (4 rows)
+2026-12-07 13:18:29,021 | INFO | OUTPUT | 
+2026-12-07 13:18:29,679 | INFO | OUTPUT |  aircraft_mapping_status | distinct_type_codes | departures_performed
+2026-12-07 13:18:29,680 | INFO | OUTPUT | -------------------------+---------------------+----------------------
+2026-12-07 13:18:29,680 | INFO | OUTPUT |  UNVERIFIED              |                 119 |              2102725
+2026-12-07 13:18:29,680 | INFO | OUTPUT | (1 row)
+2026-12-07 13:18:29,681 | INFO | OUTPUT | 
+2026-12-07 13:18:29,684 | INFO | SUCCESS | 22_validate_capacity_mart.sql | 5.51 detik
+2026-12-07 13:18:29,684 | INFO | START | 23_quality_gate.sql
+2026-12-07 13:18:29,841 | INFO | OUTPUT | BEGIN
+2026-12-07 13:18:30,720 | INFO | OUTPUT | psql:<USER_HOME>/OneDrive/Documents/BI_Airline/sql/23_quality_gate.sql:52: NOTICE:  QG-01 PASSED: Kelengkapan dataset dan periode
+2026-12-07 13:18:30,721 | INFO | OUTPUT | DO
+2026-12-07 13:18:47,073 | INFO | OUTPUT | psql:<USER_HOME>/OneDrive/Documents/BI_Airline/sql/23_quality_gate.sql:117: NOTICE:  QG-02 PASSED: Rekonsiliasi OTP Source ke DWH
+2026-12-07 13:18:47,074 | INFO | OUTPUT | DO
+2026-12-07 13:18:47,845 | INFO | OUTPUT | psql:<USER_HOME>/OneDrive/Documents/BI_Airline/sql/23_quality_gate.sql:177: NOTICE:  QG-03 PASSED: Rekonsiliasi T100 Source ke DWH
+2026-12-07 13:18:47,845 | INFO | OUTPUT | DO
+2026-12-07 13:18:52,480 | INFO | OUTPUT | psql:<USER_HOME>/OneDrive/Documents/BI_Airline/sql/23_quality_gate.sql:257: NOTICE:  QG-04 PASSED: Integritas fakta dan dimensi
+2026-12-07 13:18:52,482 | INFO | OUTPUT | DO
+2026-12-07 13:18:53,494 | INFO | OUTPUT | psql:<USER_HOME>/OneDrive/Documents/BI_Airline/sql/23_quality_gate.sql:327: NOTICE:  QG-05 PASSED: Lineage dan audit trail
+2026-12-07 13:18:53,495 | INFO | OUTPUT | DO
+2026-12-07 13:18:54,501 | INFO | OUTPUT | psql:<USER_HOME>/OneDrive/Documents/BI_Airline/sql/23_quality_gate.sql:364: NOTICE:  QG-06 PASSED: Ketersediaan Data Mart
+2026-12-07 13:18:54,529 | INFO | OUTPUT | DO
+2026-12-07 13:19:03,176 | INFO | OUTPUT | psql:<USER_HOME>/OneDrive/Documents/BI_Airline/sql/23_quality_gate.sql:508: NOTICE:  QG-07 PASSED: Rekonsiliasi KPI Data Mart
+2026-12-07 13:19:03,176 | INFO | OUTPUT | DO
+2026-12-07 13:19:06,252 | INFO | OUTPUT | psql:<USER_HOME>/OneDrive/Documents/BI_Airline/sql/23_quality_gate.sql:548: NOTICE:  QG-08 PASSED: Integritas Airline Comparison
+2026-12-07 13:19:06,253 | INFO | OUTPUT | DO
+2026-12-07 13:19:11,121 | INFO | OUTPUT | psql:<USER_HOME>/OneDrive/Documents/BI_Airline/sql/23_quality_gate.sql:658: NOTICE:  QG-09 PASSED: Integritas Capacity Mart
+2026-12-07 13:19:11,128 | INFO | OUTPUT | DO
+2026-12-07 13:19:11,128 | INFO | OUTPUT | COMMIT
+2026-12-07 13:19:11,163 | INFO | OUTPUT |    quality_gate_status
+2026-12-07 13:19:11,166 | INFO | OUTPUT | --------------------------
+2026-12-07 13:19:11,167 | INFO | OUTPUT |  ALL QUALITY GATES PASSED
+2026-12-07 13:19:11,167 | INFO | OUTPUT | (1 row)
+2026-12-07 13:19:11,167 | INFO | OUTPUT | 
+2026-12-07 13:19:11,174 | INFO | SUCCESS | 23_quality_gate.sql | 41.49 detik
+2026-12-07 13:19:11,176 | INFO | PIPELINE SUCCESS
+2026-12-07 13:19:11,177 | INFO | LOCK RELEASED | Pipeline lock dilepaskan
+2026-12-07 13:19:11,178 | INFO | Total durasi: 443.01 detik
+2026-12-07 13:19:11,184 | INFO | Log file: <USER_HOME>\OneDrive\Documents\BI_Airline\logs\pipeline_20261207_131148_168628.log

@@ -1,0 +1,160 @@
+2026-12-04 23:37:08,632 | INFO | ============================================================
+2026-12-04 23:37:08,632 | INFO | REINUSA AVIATION INTELLIGENCE
+2026-12-04 23:37:08,632 | INFO | DATABASE BACKUP
+2026-12-04 23:37:08,632 | INFO | ============================================================
+2026-12-04 23:37:08,633 | INFO | START | PostgreSQL Database Backup
+2026-12-04 23:37:40,404 | INFO | SUCCESS | PostgreSQL Database Backup | 31.77 detik
+2026-12-04 23:37:40,404 | INFO | START | Backup Archive Verification
+2026-12-04 23:37:40,423 | INFO | OUTPUT | ;
+2026-12-04 23:37:40,424 | INFO | OUTPUT | ; Archive created at 2026-12-04 23:37:08
+2026-12-04 23:37:40,424 | INFO | OUTPUT | ;     dbname: reinusa_bi
+2026-12-04 23:37:40,424 | INFO | OUTPUT | ;     TOC Entries: 136
+2026-12-04 23:37:40,424 | INFO | OUTPUT | ;     Compression: gzip
+2026-12-04 23:37:40,424 | INFO | OUTPUT | ;     Dump Version: 1.16-0
+2026-12-04 23:37:40,424 | INFO | OUTPUT | ;     Format: CUSTOM
+2026-12-04 23:37:40,424 | INFO | OUTPUT | ;     Integer: 4 bytes
+2026-12-04 23:37:40,424 | INFO | OUTPUT | ;     Offset: 8 bytes
+2026-12-04 23:37:40,424 | INFO | OUTPUT | ;     Dumped from database version: 18.6
+2026-12-04 23:37:40,424 | INFO | OUTPUT | ;     Dumped by pg_dump version: 18.6
+2026-12-04 23:37:40,425 | INFO | OUTPUT | ;
+2026-12-04 23:37:40,425 | INFO | OUTPUT | ;
+2026-12-04 23:37:40,425 | INFO | OUTPUT | ; Selected TOC Entries:
+2026-12-04 23:37:40,425 | INFO | OUTPUT | ;
+2026-12-04 23:37:40,425 | INFO | OUTPUT | 7; 2615 16464 SCHEMA - dw postgres
+2026-12-04 23:37:40,425 | INFO | OUTPUT | 8; 2615 16465 SCHEMA - etl postgres
+2026-12-04 23:37:40,425 | INFO | OUTPUT | 9; 2615 16466 SCHEMA - mart postgres
+2026-12-04 23:37:40,425 | INFO | OUTPUT | 6; 2615 16463 SCHEMA - stg postgres
+2026-12-04 23:37:40,425 | INFO | OUTPUT | 245; 1259 16670 TABLE dw dim_aircraft postgres
+2026-12-04 23:37:40,425 | INFO | OUTPUT | 244; 1259 16669 SEQUENCE dw dim_aircraft_aircraft_key_seq postgres
+2026-12-04 23:37:40,425 | INFO | OUTPUT | 236; 1259 16569 TABLE dw dim_airline postgres
+2026-12-04 23:37:40,425 | INFO | OUTPUT | 235; 1259 16568 SEQUENCE dw dim_airline_airline_key_seq postgres
+2026-12-04 23:37:40,426 | INFO | OUTPUT | 238; 1259 16588 TABLE dw dim_airport postgres
+2026-12-04 23:37:40,426 | INFO | OUTPUT | 237; 1259 16587 SEQUENCE dw dim_airport_airport_key_seq postgres
+2026-12-04 23:37:40,426 | INFO | OUTPUT | 243; 1259 16658 TABLE dw dim_cancel_reason postgres
+2026-12-04 23:37:40,426 | INFO | OUTPUT | 234; 1259 16542 TABLE dw dim_date postgres
+2026-12-04 23:37:40,426 | INFO | OUTPUT | 242; 1259 16644 TABLE dw dim_delay_type postgres
+2026-12-04 23:37:40,426 | INFO | OUTPUT | 233; 1259 16521 TABLE dw dim_month postgres
+2026-12-04 23:37:40,426 | INFO | OUTPUT | 240; 1259 16603 TABLE dw dim_route postgres
+2026-12-04 23:37:40,426 | INFO | OUTPUT | 239; 1259 16602 SEQUENCE dw dim_route_route_key_seq postgres
+2026-12-04 23:37:40,426 | INFO | OUTPUT | 246; 1259 16683 TABLE dw dim_service_class postgres
+2026-12-04 23:37:40,426 | INFO | OUTPUT | 241; 1259 16629 TABLE dw dim_time_of_day postgres
+2026-12-04 23:37:40,426 | INFO | OUTPUT | 250; 1259 16773 TABLE dw fact_delay postgres
+2026-12-04 23:37:40,426 | INFO | OUTPUT | 249; 1259 16772 SEQUENCE dw fact_delay_delay_key_seq postgres
+2026-12-04 23:37:40,426 | INFO | OUTPUT | 248; 1259 16695 TABLE dw fact_flight postgres
+2026-12-04 23:37:40,426 | INFO | OUTPUT | 247; 1259 16694 SEQUENCE dw fact_flight_flight_key_seq postgres
+2026-12-04 23:37:40,426 | INFO | OUTPUT | 252; 1259 16798 TABLE dw fact_traffic postgres
+2026-12-04 23:37:40,426 | INFO | OUTPUT | 251; 1259 16797 SEQUENCE dw fact_traffic_traffic_key_seq postgres
+2026-12-04 23:37:40,427 | INFO | OUTPUT | 232; 1259 16500 TABLE etl ingestion_file_log postgres
+2026-12-04 23:37:40,427 | INFO | OUTPUT | 231; 1259 16499 SEQUENCE etl ingestion_file_log_ingestion_id_seq postgres
+2026-12-04 23:37:40,427 | INFO | OUTPUT | 253; 1259 16893 TABLE etl traffic_source_link postgres
+2026-12-04 23:37:40,427 | INFO | OUTPUT | 259; 1259 16950 VIEW mart v_airline_route_monthly_otp postgres
+2026-12-04 23:37:40,427 | INFO | OUTPUT | 260; 1259 16955 VIEW mart v_airline_route_monthly_traffic postgres
+2026-12-04 23:37:40,427 | INFO | OUTPUT | 256; 1259 16935 VIEW mart v_delay_cause_monthly postgres
+2026-12-04 23:37:40,427 | INFO | OUTPUT | 261; 1259 16960 VIEW mart v_otp_calendar_airline postgres
+2026-12-04 23:37:40,427 | INFO | OUTPUT | 255; 1259 16930 VIEW mart v_otp_daily postgres
+2026-12-04 23:37:40,427 | INFO | OUTPUT | 262; 1259 16965 VIEW mart v_otp_hourly_airline postgres
+2026-12-04 23:37:40,427 | INFO | OUTPUT | 254; 1259 16925 VIEW mart v_otp_monthly postgres
+2026-12-04 23:37:40,427 | INFO | OUTPUT | 263; 1259 16970 VIEW mart v_traffic_capacity_breakdown postgres
+2026-12-04 23:37:40,427 | INFO | OUTPUT | 5321; 0 0 COMMENT mart VIEW v_traffic_capacity_breakdown postgres
+2026-12-04 23:37:40,427 | INFO | OUTPUT | 257; 1259 16940 VIEW mart v_traffic_monthly postgres
+2026-12-04 23:37:40,427 | INFO | OUTPUT | 258; 1259 16945 VIEW mart v_traffic_passenger_monthly postgres
+2026-12-04 23:37:40,427 | INFO | OUTPUT | 228; 1259 16468 TABLE stg otp_raw postgres
+2026-12-04 23:37:40,427 | INFO | OUTPUT | 227; 1259 16467 SEQUENCE stg otp_raw_staging_id_seq postgres
+2026-12-04 23:37:40,427 | INFO | OUTPUT | 230; 1259 16484 TABLE stg t100_raw postgres
+2026-12-04 23:37:40,427 | INFO | OUTPUT | 229; 1259 16483 SEQUENCE stg t100_raw_staging_id_seq postgres
+2026-12-04 23:37:40,428 | INFO | OUTPUT | 5306; 0 16670 TABLE DATA dw dim_aircraft postgres
+2026-12-04 23:37:40,428 | INFO | OUTPUT | 5297; 0 16569 TABLE DATA dw dim_airline postgres
+2026-12-04 23:37:40,428 | INFO | OUTPUT | 5299; 0 16588 TABLE DATA dw dim_airport postgres
+2026-12-04 23:37:40,428 | INFO | OUTPUT | 5304; 0 16658 TABLE DATA dw dim_cancel_reason postgres
+2026-12-04 23:37:40,428 | INFO | OUTPUT | 5295; 0 16542 TABLE DATA dw dim_date postgres
+2026-12-04 23:37:40,428 | INFO | OUTPUT | 5303; 0 16644 TABLE DATA dw dim_delay_type postgres
+2026-12-04 23:37:40,428 | INFO | OUTPUT | 5294; 0 16521 TABLE DATA dw dim_month postgres
+2026-12-04 23:37:40,428 | INFO | OUTPUT | 5301; 0 16603 TABLE DATA dw dim_route postgres
+2026-12-04 23:37:40,428 | INFO | OUTPUT | 5307; 0 16683 TABLE DATA dw dim_service_class postgres
+2026-12-04 23:37:40,428 | INFO | OUTPUT | 5302; 0 16629 TABLE DATA dw dim_time_of_day postgres
+2026-12-04 23:37:40,428 | INFO | OUTPUT | 5311; 0 16773 TABLE DATA dw fact_delay postgres
+2026-12-04 23:37:40,428 | INFO | OUTPUT | 5309; 0 16695 TABLE DATA dw fact_flight postgres
+2026-12-04 23:37:40,428 | INFO | OUTPUT | 5313; 0 16798 TABLE DATA dw fact_traffic postgres
+2026-12-04 23:37:40,429 | INFO | OUTPUT | 5293; 0 16500 TABLE DATA etl ingestion_file_log postgres
+2026-12-04 23:37:40,429 | INFO | OUTPUT | 5314; 0 16893 TABLE DATA etl traffic_source_link postgres
+2026-12-04 23:37:40,429 | INFO | OUTPUT | 5289; 0 16468 TABLE DATA stg otp_raw postgres
+2026-12-04 23:37:40,429 | INFO | OUTPUT | 5291; 0 16484 TABLE DATA stg t100_raw postgres
+2026-12-04 23:37:40,429 | INFO | OUTPUT | 5322; 0 0 SEQUENCE SET dw dim_aircraft_aircraft_key_seq postgres
+2026-12-04 23:37:40,429 | INFO | OUTPUT | 5323; 0 0 SEQUENCE SET dw dim_airline_airline_key_seq postgres
+2026-12-04 23:37:40,429 | INFO | OUTPUT | 5324; 0 0 SEQUENCE SET dw dim_airport_airport_key_seq postgres
+2026-12-04 23:37:40,429 | INFO | OUTPUT | 5325; 0 0 SEQUENCE SET dw dim_route_route_key_seq postgres
+2026-12-04 23:37:40,429 | INFO | OUTPUT | 5326; 0 0 SEQUENCE SET dw fact_delay_delay_key_seq postgres
+2026-12-04 23:37:40,429 | INFO | OUTPUT | 5327; 0 0 SEQUENCE SET dw fact_flight_flight_key_seq postgres
+2026-12-04 23:37:40,429 | INFO | OUTPUT | 5328; 0 0 SEQUENCE SET dw fact_traffic_traffic_key_seq postgres
+2026-12-04 23:37:40,429 | INFO | OUTPUT | 5329; 0 0 SEQUENCE SET etl ingestion_file_log_ingestion_id_seq postgres
+2026-12-04 23:37:40,429 | INFO | OUTPUT | 5330; 0 0 SEQUENCE SET stg otp_raw_staging_id_seq postgres
+2026-12-04 23:37:40,429 | INFO | OUTPUT | 5331; 0 0 SEQUENCE SET stg t100_raw_staging_id_seq postgres
+2026-12-04 23:37:40,429 | INFO | OUTPUT | 5082; 2606 16682 CONSTRAINT dw dim_aircraft dim_aircraft_aircraft_type_code_key postgres
+2026-12-04 23:37:40,429 | INFO | OUTPUT | 5084; 2606 16680 CONSTRAINT dw dim_aircraft dim_aircraft_pkey postgres
+2026-12-04 23:37:40,429 | INFO | OUTPUT | 5056; 2606 16586 CONSTRAINT dw dim_airline dim_airline_airline_id_key postgres
+2026-12-04 23:37:40,430 | INFO | OUTPUT | 5058; 2606 16584 CONSTRAINT dw dim_airline dim_airline_pkey postgres
+2026-12-04 23:37:40,430 | INFO | OUTPUT | 5060; 2606 16601 CONSTRAINT dw dim_airport dim_airport_airport_id_key postgres
+2026-12-04 23:37:40,430 | INFO | OUTPUT | 5062; 2606 16599 CONSTRAINT dw dim_airport dim_airport_pkey postgres
+2026-12-04 23:37:40,430 | INFO | OUTPUT | 5078; 2606 16668 CONSTRAINT dw dim_cancel_reason dim_cancel_reason_cancellation_code_key postgres
+2026-12-04 23:37:40,430 | INFO | OUTPUT | 5080; 2606 16666 CONSTRAINT dw dim_cancel_reason dim_cancel_reason_pkey postgres
+2026-12-04 23:37:40,430 | INFO | OUTPUT | 5052; 2606 16562 CONSTRAINT dw dim_date dim_date_full_date_key postgres
+2026-12-04 23:37:40,430 | INFO | OUTPUT | 5054; 2606 16560 CONSTRAINT dw dim_date dim_date_pkey postgres
+2026-12-04 23:37:40,430 | INFO | OUTPUT | 5072; 2606 16655 CONSTRAINT dw dim_delay_type dim_delay_type_delay_code_key postgres
+2026-12-04 23:37:40,430 | INFO | OUTPUT | 5074; 2606 16653 CONSTRAINT dw dim_delay_type dim_delay_type_pkey postgres
+2026-12-04 23:37:40,430 | INFO | OUTPUT | 5076; 2606 16657 CONSTRAINT dw dim_delay_type dim_delay_type_source_column_key postgres
+2026-12-04 23:37:40,430 | INFO | OUTPUT | 5046; 2606 16539 CONSTRAINT dw dim_month dim_month_month_start_date_key postgres
+2026-12-04 23:37:40,430 | INFO | OUTPUT | 5048; 2606 16537 CONSTRAINT dw dim_month dim_month_pkey postgres
+2026-12-04 23:37:40,430 | INFO | OUTPUT | 5064; 2606 16616 CONSTRAINT dw dim_route dim_route_pkey postgres
+2026-12-04 23:37:40,430 | INFO | OUTPUT | 5086; 2606 16693 CONSTRAINT dw dim_service_class dim_service_class_class_code_key postgres
+2026-12-04 23:37:40,430 | INFO | OUTPUT | 5088; 2606 16691 CONSTRAINT dw dim_service_class dim_service_class_pkey postgres
+2026-12-04 23:37:40,430 | INFO | OUTPUT | 5068; 2606 16643 CONSTRAINT dw dim_time_of_day dim_time_of_day_hour_num_key postgres
+2026-12-04 23:37:40,431 | INFO | OUTPUT | 5070; 2606 16641 CONSTRAINT dw dim_time_of_day dim_time_of_day_pkey postgres
+2026-12-04 23:37:40,431 | INFO | OUTPUT | 5098; 2606 16784 CONSTRAINT dw fact_delay fact_delay_pkey postgres
+2026-12-04 23:37:40,431 | INFO | OUTPUT | 5090; 2606 16724 CONSTRAINT dw fact_flight fact_flight_pkey postgres
+2026-12-04 23:37:40,431 | INFO | OUTPUT | 5103; 2606 16832 CONSTRAINT dw fact_traffic fact_traffic_pkey postgres
+2026-12-04 23:37:40,431 | INFO | OUTPUT | 5050; 2606 16541 CONSTRAINT dw dim_month uq_dim_month_year_month postgres
+2026-12-04 23:37:40,431 | INFO | OUTPUT | 5066; 2606 16618 CONSTRAINT dw dim_route uq_dim_route_airport_pair postgres
+2026-12-04 23:37:40,431 | INFO | OUTPUT | 5101; 2606 16786 CONSTRAINT dw fact_delay uq_fact_delay_flight_type postgres
+2026-12-04 23:37:40,431 | INFO | OUTPUT | 5096; 2606 16726 CONSTRAINT dw fact_flight uq_fact_flight_source postgres
+2026-12-04 23:37:40,431 | INFO | OUTPUT | 5107; 2606 16834 CONSTRAINT dw fact_traffic uq_fact_traffic_grain postgres
+2026-12-04 23:37:40,431 | INFO | OUTPUT | 5042; 2606 16515 CONSTRAINT etl ingestion_file_log ingestion_file_log_pkey postgres
+2026-12-04 23:37:40,431 | INFO | OUTPUT | 5110; 2606 16905 CONSTRAINT etl traffic_source_link pk_traffic_source_link postgres
+2026-12-04 23:37:40,431 | INFO | OUTPUT | 5044; 2606 16517 CONSTRAINT etl ingestion_file_log uq_ingestion_file postgres
+2026-12-04 23:37:40,431 | INFO | OUTPUT | 5034; 2606 16480 CONSTRAINT stg otp_raw otp_raw_pkey postgres
+2026-12-04 23:37:40,431 | INFO | OUTPUT | 5038; 2606 16496 CONSTRAINT stg t100_raw t100_raw_pkey postgres
+2026-12-04 23:37:40,431 | INFO | OUTPUT | 5036; 2606 16482 CONSTRAINT stg otp_raw uq_otp_raw_source_row postgres
+2026-12-04 23:37:40,431 | INFO | OUTPUT | 5040; 2606 16498 CONSTRAINT stg t100_raw uq_t100_raw_source_row postgres
+2026-12-04 23:37:40,431 | INFO | OUTPUT | 5099; 1259 16864 INDEX dw ix_fact_delay_type postgres
+2026-12-04 23:37:40,432 | INFO | OUTPUT | 5091; 1259 16861 INDEX dw ix_fact_flight_date_route postgres
+2026-12-04 23:37:40,432 | INFO | OUTPUT | 5092; 1259 16863 INDEX dw ix_fact_flight_dest postgres
+2026-12-04 23:37:40,432 | INFO | OUTPUT | 5093; 1259 16860 INDEX dw ix_fact_flight_month_airline postgres
+2026-12-04 23:37:40,432 | INFO | OUTPUT | 5094; 1259 16862 INDEX dw ix_fact_flight_origin postgres
+2026-12-04 23:37:40,432 | INFO | OUTPUT | 5104; 1259 16865 INDEX dw ix_fact_traffic_month_airline postgres
+2026-12-04 23:37:40,432 | INFO | OUTPUT | 5105; 1259 16866 INDEX dw ix_fact_traffic_route postgres
+2026-12-04 23:37:40,432 | INFO | OUTPUT | 5108; 1259 16911 INDEX etl ix_traffic_source_link_fact postgres
+2026-12-04 23:37:40,432 | INFO | OUTPUT | 5111; 2606 16563 FK CONSTRAINT dw dim_date dim_date_month_key_fkey postgres
+2026-12-04 23:37:40,432 | INFO | OUTPUT | 5112; 2606 16624 FK CONSTRAINT dw dim_route dim_route_dest_airport_key_fkey postgres
+2026-12-04 23:37:40,432 | INFO | OUTPUT | 5113; 2606 16619 FK CONSTRAINT dw dim_route dim_route_origin_airport_key_fkey postgres
+2026-12-04 23:37:40,432 | INFO | OUTPUT | 5123; 2606 16792 FK CONSTRAINT dw fact_delay fact_delay_delay_type_key_fkey postgres
+2026-12-04 23:37:40,432 | INFO | OUTPUT | 5124; 2606 16787 FK CONSTRAINT dw fact_delay fact_delay_flight_key_fkey postgres
+2026-12-04 23:37:40,432 | INFO | OUTPUT | 5114; 2606 16737 FK CONSTRAINT dw fact_flight fact_flight_airline_key_fkey postgres
+2026-12-04 23:37:40,433 | INFO | OUTPUT | 5115; 2606 16762 FK CONSTRAINT dw fact_flight fact_flight_arr_time_of_day_key_fkey postgres
+2026-12-04 23:37:40,433 | INFO | OUTPUT | 5116; 2606 16767 FK CONSTRAINT dw fact_flight fact_flight_cancel_reason_key_fkey postgres
+2026-12-04 23:37:40,433 | INFO | OUTPUT | 5117; 2606 16757 FK CONSTRAINT dw fact_flight fact_flight_dep_time_of_day_key_fkey postgres
+2026-12-04 23:37:40,433 | INFO | OUTPUT | 5118; 2606 16747 FK CONSTRAINT dw fact_flight fact_flight_dest_airport_key_fkey postgres
+2026-12-04 23:37:40,433 | INFO | OUTPUT | 5119; 2606 16727 FK CONSTRAINT dw fact_flight fact_flight_flight_date_key_fkey postgres
+2026-12-04 23:37:40,433 | INFO | OUTPUT | 5120; 2606 16732 FK CONSTRAINT dw fact_flight fact_flight_month_key_fkey postgres
+2026-12-04 23:37:40,433 | INFO | OUTPUT | 5121; 2606 16742 FK CONSTRAINT dw fact_flight fact_flight_origin_airport_key_fkey postgres
+2026-12-04 23:37:40,433 | INFO | OUTPUT | 5122; 2606 16752 FK CONSTRAINT dw fact_flight fact_flight_route_key_fkey postgres
+2026-12-04 23:37:40,433 | INFO | OUTPUT | 5125; 2606 16850 FK CONSTRAINT dw fact_traffic fact_traffic_aircraft_key_fkey postgres
+2026-12-04 23:37:40,433 | INFO | OUTPUT | 5126; 2606 16840 FK CONSTRAINT dw fact_traffic fact_traffic_airline_key_fkey postgres
+2026-12-04 23:37:40,433 | INFO | OUTPUT | 5127; 2606 16835 FK CONSTRAINT dw fact_traffic fact_traffic_month_key_fkey postgres
+2026-12-04 23:37:40,433 | INFO | OUTPUT | 5128; 2606 16845 FK CONSTRAINT dw fact_traffic fact_traffic_route_key_fkey postgres
+2026-12-04 23:37:40,433 | INFO | OUTPUT | 5129; 2606 16855 FK CONSTRAINT dw fact_traffic fact_traffic_service_class_key_fkey postgres
+2026-12-04 23:37:40,433 | INFO | OUTPUT | 5130; 2606 16906 FK CONSTRAINT etl traffic_source_link traffic_source_link_traffic_key_fkey postgres
+2026-12-04 23:37:40,433 | INFO | SUCCESS | Backup Archive Verification | 0.03 detik
+2026-12-04 23:37:40,434 | INFO | Backup file: <USER_HOME>\ReiNusa_Backups\reinusa_bi_20261204_233708_633255.dump
+2026-12-04 23:37:40,435 | INFO | Backup size: 158.50 MiB
+2026-12-04 23:37:40,435 | INFO | BACKUP SUCCESS
+2026-12-04 23:37:40,435 | INFO | Total durasi: 31.80 detik
+2026-12-04 23:37:40,435 | INFO | Log file: <USER_HOME>\OneDrive\Documents\BI_Airline\logs\pipeline_20261204_233708_632142.log
